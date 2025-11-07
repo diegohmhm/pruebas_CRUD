@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>💰 Registro de Ventas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+
+  <!-- Encabezado con logout -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="text-center mb-0">💰 Registro de Ventas</h2>
+      <a href="{{ url_for('logout') }}" class="btn btn-danger">Cerrar Sesión</a>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- FORMULARIO DE VENTA -->
+  <form method="POST" class="card p-4 shadow-sm mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-6">
+        <label class="form-label">Artículo</label>
+        <select name="articulo_id" class="form-select" required>
+          <option value="">Seleccionar artículo</option>
+          {% for a in articulos %}
+            <option value="{{ a.id }}">{{ a.nombre }} (Stock: {{ a.stock }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Cantidad</label>
+        <input type="number" name="cantidad" min="1" class="form-control" required>
+      </div>
+      <div class="col-md-3 text-end">
+        <button type="submit" class="btn btn-success w-100">Registrar Venta</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- LISTADO DE VENTAS -->
+  <h4 class="mb-3">Historial de Ventas</h4>
+  <table class="table table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Artículo</th>
+        <th>Talla</th>
+        <th>Color</th>
+        <th>Imagen</th>
+        <th>Cantidad</th>
+        <th>Total (S/)</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in ventas %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.articulo }}</td>
+        <td>{{ v.talla }}</td>
+        <td>{{ v.color }}</td>
+        <td>
+          {% if v.imagen %}
+            <a href="#" data-bs-toggle="modal" data-bs-target="#imgModal{{ v.id }}">
+              <img src="{{ url_for('static', filename=v.imagen) }}" 
+                   class="img-thumbnail" 
+                   style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;">
+            </a>
+
+            <!-- Modal -->
+            <div class="modal fade" id="imgModal{{ v.id }}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-body p-0">
+                    <img src="{{ url_for('static', filename=v.imagen) }}" class="w-100">
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <span class="text-muted fst-italic">Sin imagen</span>
+          {% endif %}
+        </td>
+        <td>{{ v.cantidad }}</td>
+        <td>{{ v.total }}</td>
+        <td>{{ v.fecha_venta }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="/" class="btn btn-secondary mt-4">⬅️ Volver al inicio</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

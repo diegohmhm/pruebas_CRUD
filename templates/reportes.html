@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes de Inventario</title>
+    <style>
+        :root {
+            --color-principal: #2b6cb0;
+            --color-secundario: #3182ce;
+            --color-fondo: #f7fafc;
+            --color-texto: #2d3748;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            background-color: var(--color-principal);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        main {
+            text-align: center;
+            margin-top: 60px;
+            width: 90%;
+            max-width: 600px;
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: var(--color-principal);
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        button:hover {
+            background-color: #1e4e8c;
+            transform: scale(1.03);
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--color-principal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>🧾 Panel de Reportes - Inventario de Ropa</h2>
+    </header>
+
+    <main>
+        <h1>Descargar reportes</h1>
+        <p>Selecciona un tipo de reporte para descargarlo en formato Excel (.xlsx)</p>
+
+        <form action="/descargar" method="POST">
+            <button type="submit" name="tipo" value="consulta1">📦 Reporte de Productos</button>
+            <button type="submit" name="tipo" value="consulta2">🧍 Reporte de Ventas</button>
+            <button type="submit" name="tipo" value="consulta3">💰 Reporte de Usuarios</button>
+        </form>
+
+        <a href="/">⬅ Volver al inicio</a>
+    </main>
+</body>
+</html>

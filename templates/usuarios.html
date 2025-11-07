@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Usuarios - Inventario</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f7f9fc;
+    }
+    .card {
+      border-radius: 12px;
+      border: none;
+    }
+    .btn-primary {
+      background-color: #3498db;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #2980b9;
+    }
+    table {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h2 class="text-center mb-4 text-primary">Registro de Usuarios 👤</h2>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Formulario -->
+    <form method="POST" class="card p-4 mb-5 shadow-sm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nombres</label>
+          <input type="text" name="nombres" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">DNI</label>
+          <input type="text" name="dni" class="form-control" maxlength="8" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Teléfono</label>
+          <input type="text" name="telefono" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Correo</label>
+          <input type="email" name="correo" class="form-control">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-4">Registrar Usuario</button>
+    </form>
+
+    <!-- Tabla -->
+    <h4 class="mb-3 text-secondary">Usuarios Registrados</h4>
+    {% if usuarios %}
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombres</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Fecha Creación</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.nombres }}</td>
+          <td>{{ u.dni }}</td>
+          <td>{{ u.telefono }}</td>
+          <td>{{ u.correo }}</td>
+          <td>{{ u.fecha_creacion.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="text-muted">No hay usuarios registrados todavía.</p>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-secondary">← Volver al inicio</a>
+    </div>
+
+    <footer class="mt-5">
+      © 2025 Sistema de Inventario de Ropa - Flask App
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

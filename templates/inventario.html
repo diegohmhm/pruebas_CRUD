@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Polos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f9fafc;
+    }
+    .img-thumbnail {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .img-thumbnail:hover {
+      transform: scale(1.05);
+    }
+    /* Popup de imagen */
+    #popup-img {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    #popup-img img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h2 class="text-center mb-4">👕 Registro de Inventario - Polos</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} text-center">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <form method="POST" enctype="multipart/form-data" class="card p-4 mb-5 shadow-sm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nombre del artículo</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Polo básico" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Descripción</label>
+          <input type="text" name="descripcion" class="form-control" placeholder="100% algodón">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Talla</label>
+          <select name="talla" class="form-select" required>
+            <option value="">Seleccionar</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Color</label>
+          <input type="text" name="color" class="form-control" placeholder="Negro, Blanco...">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Precio (S/)</label>
+          <input type="number" step="0.01" name="precio" class="form-control" placeholder="0.00" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Stock</label>
+          <input type="number" name="stock" class="form-control" placeholder="Cantidad disponible" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Imagen del artículo</label>
+          <input type="file" name="imagen" class="form-control" accept=".jpg,.jpeg,.png">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-4">Registrar Artículo</button>
+    </form>
+
+    <!-- LISTADO DE ARTÍCULOS -->
+    <h4 class="mb-3">Inventario Actual</h4>
+    <table class="table table-striped align-middle table-bordered shadow-sm">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Talla</th>
+          <th>Color</th>
+          <th>Precio (S/)</th>
+          <th>Stock</th>
+          <th>Imagen</th>
+          <th>Fecha Registro</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in articulos %}
+        <tr class="text-center">
+          <td>{{ a.id }}</td>
+          <td>{{ a.nombre }}</td>
+          <td>{{ a.talla }}</td>
+          <td>{{ a.color }}</td>
+          <td>{{ a.precio }}</td>
+          <td>{{ a.stock }}</td>
+          <td>
+            {% if a.imagen %}
+              <img src="{{ url_for('static', filename=a.imagen) }}"
+                   class="img-thumbnail"
+                   style="width: 90px; height: 90px; object-fit: cover; border-radius: 10px;"
+                   onclick="mostrarImagen('{{ url_for('static', filename=a.imagen) }}')">
+            {% else %}
+              <span class="text-muted fst-italic">Sin imagen</span>
+            {% endif %}
+          </td>
+          <td>{{ a.fecha_registro.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-secondary">⬅️ Volver al inicio</a>
+    </div>
+  </div>
+
+  <!-- POPUP PARA AMPLIAR IMAGEN -->
+  <div id="popup-img" onclick="cerrarPopup()">
+    <img src="" alt="Ampliar imagen">
+  </div>
+
+  <script>
+    function mostrarImagen(src) {
+      const popup = document.getElementById('popup-img');
+      popup.style.display = 'flex';
+      popup.querySelector('img').src = src;
+    }
+    function cerrarPopup() {
+      document.getElementById('popup-img').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
